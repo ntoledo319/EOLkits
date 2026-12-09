@@ -193,7 +193,7 @@
     "@typescript-eslint/parser": "8.67.0",
     "eslint": "10.9.0",
     "typescript": "5.9.3",
-    "@vscode/vsce": "3.9.2"
+    "@vscode/vsce": "4.1.1"
   },
   "repository": {
     "type": "git",
