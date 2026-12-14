@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EOLkits has moved to eolkits.com</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eolkits.com/">
+<script>
+(function () {
+  // Old links look like https://ntoledo319.github.io/EOLkits/<path>?<query>.
+  // Send them to the same path on eolkits.com and keep the query (utm/source tags).
+  var p = location.pathname.replace(/^\/EOLkits(\/|$)/i, "/");
+  if (!/^\/[A-Za-z0-9._~\/-]*$/.test(p)) p = "/";
+  location.replace("https://eolkits.com" + p + location.search);
+})();
+</script>
+</head>
+<body>
+<p>EOLkits has moved. Go to <a href="https://eolkits.com/">eolkits.com</a>.</p>
+</body>
+</html>
