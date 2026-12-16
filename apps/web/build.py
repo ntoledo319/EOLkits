@@ -384,7 +384,7 @@ form#auditForm input{box-sizing:border-box;max-width:100%;width:100%;padding:.65
       <ul>
         <li>Stdlib-only Python 3.10+ scanner emitting local HTML/PDF-printable report, Jira CSV, and SHA-256 <code>attestation.json</code></li>
         <li>AST codemods for Python 3.12/3.13 removed stdlib modules, <code>aws-sdk</code> v2 → v3 mapper, and AL2023 cutover linter</li>
-        <li>AL2023 native Lambda layer Dockerfiles (<code>x86_64</code> &amp; <code>arm64</code>) + Terraform/SAM canary rollback templates</li>
+        <li>AL2023 native Lambda layer Dockerfiles (<code>x86_64</code> &amp; <code>arm64</code>) + Terraform/SAM starter canary templates</li>
       </ul>
       <p><a class="cta" href=\""""
         + tk["payment_link"]
@@ -586,7 +586,7 @@ auditForm.addEventListener('submit', async (event) => {{
 
 <div class="faq">
 <h2>Questions</h2>
-<details><summary>Which option should I pick: $0 CLI, $79 Offline Toolkit, or $299 Hosted PDF?</summary><p>Use the free MIT CLIs to inspect single runtimes by hand. Pick the $79 Offline Toolkit when InfoSec forbids uploading source code or when you want unified cross-stack HTML/PDF + Jira CSV reports, Python 3.12/3.13 &amp; AWS SDK v3 codemods, AL2023 Dockerfiles, and canary rollback IaC across unlimited company repos. Pick the $299 Hosted PDF when you want a zero-install server-rendered PDF + <code>/verify/</code> hash for one uploaded repository.</p></details>
+<details><summary>Which option should I pick: $0 CLI, $79 Offline Toolkit, or $299 Hosted PDF?</summary><p>Use the free MIT CLIs to inspect single runtimes by hand. Pick the $79 Offline Toolkit when InfoSec forbids uploading source code or when you want unified cross-stack HTML/PDF + Jira CSV reports, Python 3.12/3.13 &amp; AWS SDK v3 codemods, AL2023 Dockerfiles, and starter canary IaC across unlimited company repos. Pick the $299 Hosted PDF when you want a zero-install server-rendered PDF + <code>/verify/</code> hash for one uploaded repository.</p></details>
 <details><summary>Is my code safe?</summary><p>With the $79 Offline Toolkit and free browser scanner, source code never leaves your machine. For the $299 hosted report, uploads travel over TLS, are used only for report generation, and are deleted immediately after delivery (unchecked uploads expire within 24 hours; checkout-bound uploads expire within 48 hours; generated reports expire within 30 days).</p></details>
 <details><summary>How are findings verified?</summary><p>Check the exact file/line evidence and the configured rule or package reference for each finding. Dependency floors are conservative triage baselines, not proof of target compatibility. Reports carry an input hash and deterministic evidence fingerprint; they do not claim to be cryptographically signed PDFs.</p></details>
 <details><summary>How does delivery work?</summary><p>The $79 Offline Toolkit emails an unlisted HTTPS ZIP download link after Stripe confirms payment. The $299 hosted PDF runs through automated background processing with durable retries.</p></details>
@@ -1003,7 +1003,7 @@ def build_llms_txt(deprecations, pricing_view):
         f"${pricing_view['toolkit']['price']} — instant ZIP download (zero source upload) "
         f"with air-gapped Python 3.10+ scanner (HTML/PDF-printable report + Jira CSV + "
         f"SHA-256 attestation), Python 3.12/3.13 & AWS SDK v3 codemods, AL2023 native "
-        f"Lambda layer Dockerfiles, canary rollback IaC, and CAB sign-off templates.",
+        f"Lambda layer Dockerfiles, starter canary IaC, and CAB sign-off templates.",
         f"- [Audit PDF]({SITE_URL}/audit/): ${pricing_view['audit_pdf']['base']} "
         f"— one repository ZIP or supported source file; exact file/line evidence, "
         f"remediation order, configured references, and a deterministic evidence fingerprint.",
@@ -1155,7 +1155,7 @@ def build_lambda_schedule_page(deprecations, pricing_view):
         '<div class="audit-card"><h2>Need archive-wide source evidence?</h2>'
         "<p>Cannot upload company source code? The $"
         + str(tk_price)
-        + " Offline Migration &amp; Audit Toolkit downloads instantly via Stripe and runs 100% locally (HTML/PDF-printable report, Jira CSV, SHA-256 attestation, Python/Node codemods, AL2023 Dockerfiles, and canary rollback IaC). Or use the fixed $"
+        + " Offline Migration &amp; Audit Toolkit downloads instantly via Stripe and runs 100% locally (HTML/PDF-printable report, Jira CSV, SHA-256 attestation, Python/Node codemods, AL2023 Dockerfiles, and starter canary IaC). Or use the fixed $"
         + str(audit_base)
         + " report to scan one uploaded archive without AWS credentials and return observed file/line evidence, configured references, scope limits, and a remediation order. Self-serve paid checkouts: US buyers only.</p>"
         '<p><a class="cta" href="'
@@ -1661,7 +1661,7 @@ def build_toolkit_page(pricing):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AWS Runtime &amp; AL2023 Offline Migration Toolkit (${tk["price"]}) | EOLkits</title>
-<meta name="description" content="Air-gapped AWS Lambda &amp; Amazon Linux 2023 migration toolkit (${tk["price"]}): stdlib-only local scanner (HTML/PDF report + Jira CSV + SHA-256 attestation), Python 3.12/3.13 &amp; AWS SDK v3 codemods, AL2023 Lambda layer Dockerfiles, and canary rollback IaC.">
+<meta name="description" content="Air-gapped AWS Lambda &amp; Amazon Linux 2023 migration toolkit (${tk["price"]}): stdlib-only local scanner (HTML/PDF report + Jira CSV + SHA-256 attestation), Python 3.12/3.13 &amp; AWS SDK v3 codemods, AL2023 Lambda layer Dockerfiles, and starter canary IaC.">
 <link rel="canonical" href="{SITE_URL}/toolkit/">
 <link rel="stylesheet" href="/style.css">
 <script defer src="/track.js"></script>
@@ -1697,7 +1697,7 @@ def build_toolkit_page(pricing):
       <div>
         <div class="eyebrow">Instant ZIP Download · Zero Source Upload · Unlimited Company Repos</div>
         <h1>Audit &amp; migrate AWS runtimes behind your own firewall.</h1>
-        <p class="lede">Most engineering teams cannot upload proprietary source ZIPs to a third-party web form. The <strong>${tk["price"]} Offline Migration &amp; Audit Toolkit</strong> runs 100% locally on Python 3.10+ stdlib—turning repositories, IaC, and <code>aws lambda list-functions</code> JSON into CAB-ready HTML/PDF reports, Jira CSV tickets, safe AST codemods, AL2023 container layers, and canary rollback IaC.</p>
+        <p class="lede">Most engineering teams cannot upload proprietary source ZIPs to a third-party web form. The <strong>${tk["price"]} Offline Migration &amp; Audit Toolkit</strong> runs 100% locally on Python 3.10+ stdlib—turning repositories, IaC, and <code>aws lambda list-functions</code> JSON into CAB-ready HTML/PDF reports, Jira CSV tickets, safe AST codemods, AL2023 container layers, and starter canary IaC.</p>
         <div class="cta-row">
           <a class="btn-primary" href="{tk["payment_link"]}">Buy Offline Toolkit — ${tk["price"]} →</a>
           <a class="btn-secondary" href="/toolkit/sample/">Inspect sample HTML report</a>
@@ -1751,11 +1751,11 @@ def build_toolkit_page(pricing):
         </article>
         <article class="deliverable-card">
           <h3>5. AL2023 Native Layer Dockerfiles</h3>
-          <p>Reproducible multi-arch (<code>x86_64</code> and Graviton <code>arm64</code>) Dockerfiles on <code>public.ecr.aws/lambda/python:3.12</code>, <code>3.13</code>, and <code>nodejs:24</code> that compile C/Rust wheels and N-API addons against <code>glibc 2.34</code> with zero ELF mismatches.</p>
+          <p>Reproducible multi-arch (<code>x86_64</code> and Graviton <code>arm64</code>) Dockerfiles on <code>public.ecr.aws/lambda/python:3.12</code>, <code>3.13</code>, and <code>nodejs:24</code> that compile C/Rust wheels and N-API addons against <code>glibc 2.34</code>, matching the AL2023 Lambda base images.</p>
         </article>
         <article class="deliverable-card">
-          <h3>6. Canary Rollback IaC &amp; CAB Pack</h3>
-          <p>Production Terraform + AWS SAM weighted Lambda alias templates (10% canary traffic shift + automatic CloudWatch error-alarm rollback), GitHub Actions matrix CI gate, and Markdown CAB / SOC 2 sign-off templates.</p>
+          <h3>6. Starter Canary IaC &amp; CAB Pack</h3>
+          <p>Starter Terraform + AWS SAM templates for a 10% canary traffic shift with a CloudWatch error alarm. Adapt and test them against your own functions: automatic rollback is not wired up for you. Also includes a manual rollback runbook, a GitHub Actions CI gate, and Markdown CAB sign-off templates.</p>
         </article>
       </div>
       <p><a class="btn-primary" href="{tk["payment_link"]}">Instant Download — ${tk["price"]} USD →</a> &nbsp;<a class="btn-outline" href="/toolkit/sample/">Preview synthetic 14-finding HTML report →</a></p>
@@ -1775,7 +1775,7 @@ def build_toolkit_page(pricing):
         <article class="pricing-card featured">
           <h3>Offline Migration &amp; Audit Toolkit</h3>
           <div class="price">${tk["price"]}</div>
-          <p>Unified air-gapped scanner (HTML/PDF + Jira CSV + SHA-256 attestation), AST codemods, AL2023 layer Dockerfiles, canary rollback IaC, and CAB templates. Unlimited internal company repos.</p>
+          <p>Unified air-gapped scanner (HTML/PDF + Jira CSV + SHA-256 attestation), AST codemods, AL2023 layer Dockerfiles, starter canary IaC, and CAB templates. Unlimited internal company repos.</p>
           <a class="btn-primary" href="{tk["payment_link"]}">Buy Offline Toolkit — ${tk["price"]}</a>
           <p class="small"><a href="/toolkit/sample/">Sample report →</a> · US buyers only · 30-day refund policy</p>
         </article>
@@ -1861,7 +1861,7 @@ def build_about_page(pricing):
     <h2>Products &amp; licensing</h2>
     <ul>
       <li><strong>Open-source CLIs ($0, MIT):</strong> <code>al2023-gate</code>, <code>python-pivot</code>, and <code>lambda-lifeline</code> on <a href="https://github.com/ntoledo319/EOLkits">GitHub</a>.</li>
-      <li><strong><a href="/toolkit/">Offline Migration &amp; Audit Toolkit (${tk["price"]} USD)</a>:</strong> Instant-download commercial ZIP pack with unified air-gapped repo/IaC scanner, HTML/PDF + Jira CSV reports, Python 3.12/3.13 &amp; AWS SDK v3 codemods, AL2023 Dockerfiles, and canary rollback IaC. Licensed for unlimited internal repositories of the purchasing individual or company.</li>
+      <li><strong><a href="/toolkit/">Offline Migration &amp; Audit Toolkit (${tk["price"]} USD)</a>:</strong> Instant-download commercial ZIP pack with unified air-gapped repo/IaC scanner, HTML/PDF + Jira CSV reports, Python 3.12/3.13 &amp; AWS SDK v3 codemods, AL2023 Dockerfiles, and starter canary IaC. Licensed for unlimited internal repositories of the purchasing individual or company.</li>
       <li><strong><a href="/audit/">Hosted Repository Evidence Report (${audit["base"]} USD)</a>:</strong> Server-gated static scan of one uploaded repository ZIP returning a 4+ page PDF and 30-day <code>/verify/</code> hash lookup.</li>
     </ul>
     <p>Self-serve paid Stripe checkouts on EOLkits are offered to <strong>US buyers only</strong> and include a <strong>30-day full refund policy</strong>.</p>
@@ -1929,7 +1929,7 @@ def build_changelog_page():
     <ul>
       <li><strong>AWS Lambda schedule sync:</strong> Updated synchronized Lambda create/update block dates across <code>python3.8</code>, <code>python3.9</code>, <code>python3.10</code>, <code>python3.11</code>, <code>nodejs16.x</code>, <code>nodejs18.x</code>, <code>nodejs20.x</code>, <code>nodejs22.x</code>, <code>dotnet8</code>, and <code>provided.al2</code> to <strong>2027-07-29</strong> (Block Function Create) and <strong>2027-08-31</strong> (Block Function Update) per official AWS Lambda runtime documentation.</li>
       <li><strong>Active deprecation transitions:</strong> Marked <code>python3.10</code> (deprecated 2026-10-31), <code>dotnet8</code> (deprecated 2026-11-10), and <code>provided.al2</code> (deprecated 2026-07-31) as actively deprecated, and added dedicated migration and error-fix guides.</li>
-      <li><strong>Offline Migration &amp; Audit Toolkit v1.0.0 ($79):</strong> Launched instant-download air-gapped CLI scanner, Python 3.12/3.13 &amp; AWS SDK v3 codemods, AL2023 multi-arch Lambda layer Dockerfiles, and Terraform/SAM canary rollback templates at <a href="/toolkit/">/toolkit/</a>.</li>
+      <li><strong>Offline Migration &amp; Audit Toolkit v1.0.0 ($79):</strong> Launched instant-download air-gapped CLI scanner, Python 3.12/3.13 &amp; AWS SDK v3 codemods, AL2023 multi-arch Lambda layer Dockerfiles, and Terraform/SAM starter canary templates at <a href="/toolkit/">/toolkit/</a>.</li>
       <li><strong>Automated EOL drift watch:</strong> Added daily upstream schedule comparison against published AWS runtime lifecycle feeds before static deployment.</li>
     </ul>
   </section>
@@ -2079,7 +2079,7 @@ def build_index_page(pricing):
         <article class="pricing-card featured">
           <h3>Offline Toolkit</h3>
           <div class="price">${tk["price"]}</div>
-          <p>Instant ZIP download — zero source upload. Air-gapped multi-stack scanner (HTML/PDF report + Jira CSV + SHA-256 attestation), Python 3.12/3.13 &amp; AWS SDK v3 codemods, AL2023 Lambda layer Dockerfiles, canary rollback IaC, and CAB sign-off templates across unlimited internal repos.</p>
+          <p>Instant ZIP download — zero source upload. Air-gapped multi-stack scanner (HTML/PDF report + Jira CSV + SHA-256 attestation), Python 3.12/3.13 &amp; AWS SDK v3 codemods, AL2023 Lambda layer Dockerfiles, starter canary IaC, and CAB sign-off templates across unlimited internal repos.</p>
           <a class="btn-primary" href="{tk["payment_link"]}">Buy Offline Toolkit — ${tk["price"]}</a>
           <a class="btn-outline" href="/toolkit/">Full specs</a>
           <p class="small"><a href="/toolkit/sample/">See sample air-gapped report →</a> · US buyers only · 30-day refund policy</p>
@@ -3277,7 +3277,7 @@ def build_error_pages(fixes, deprecations, _full_pricing):
             + "</ol>\n"
             + rel_html
             + '<div class="convert-callout"><h2>Scan &amp; codemod every occurrence locally ($79)</h2>'
-            + "<p>Fixing one function by hand rarely clears the whole stack. Download the <strong>$79 Offline Migration &amp; Audit Toolkit</strong> to run air-gapped repo/IaC audits, Python 3.12/3.13 &amp; AWS SDK v3 codemods, AL2023 native wheel Dockerfiles, and canary rollback templates with zero source upload (US buyers only · 30-day full refund policy).</p>"
+            + "<p>Fixing one function by hand rarely clears the whole stack. Download the <strong>$79 Offline Migration &amp; Audit Toolkit</strong> to run air-gapped repo/IaC audits, Python 3.12/3.13 &amp; AWS SDK v3 codemods, AL2023 native wheel Dockerfiles, and starter canary templates with zero source upload (US buyers only · 30-day full refund policy).</p>"
             + '<p><a class="btn-primary" href="https://buy.stripe.com/9B66oH5s2cFy2l51oE87K0C">Buy $79 Offline Toolkit (Instant Download) &rarr;</a> &nbsp;<a class="btn-outline" href="/toolkit/">Full specs &amp; sample</a></p></div>\n'
             + "<h2>Check configured patterns in your project</h2>\n"
             + '<p>The free <a href="/scan/">EOLkits scanner</a> processes files in your browser and flags selected related patterns in supported IaC and dependency files. File names and contents are not uploaded; bounded aggregate file and finding counts may be sent. It is not a complete source or AWS-account scan.</p>\n'
