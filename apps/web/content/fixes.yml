@@ -53,6 +53,7 @@ fixes:
     summary: "The deprecated imp module was removed in Python 3.12."
     cause: "imp was deprecated since Python 3.4 and removed in 3.12. A dependency or your own code still imports it."
     fix_steps:
+      - "Quick unblock: `pip install zombie-imp`. It is a copy of the removed module, so `import imp`, `imp.load_source` and `imp.find_module` keep working on 3.12 and 3.13 while you migrate. Treat it as a bridge, not the final fix."
       - "Replace `imp` with `importlib` — e.g. `importlib.util.find_spec`, `importlib.import_module`, `importlib.machinery` instead of `imp.find_module` / `imp.load_module`."
       - "Upgrade any third-party package that still imports imp to a current release."
       - "Re-run your test suite on Python 3.12."
@@ -374,6 +375,7 @@ fixes:
     summary: "asyncore and asynchat were removed from the standard library in Python 3.12 (PEP 594)."
     cause: "`asyncore` and its companion `asynchat` were deprecated in Python 3.6 and removed in Python 3.12. Older network code and some libraries that still import them fail at import time on the python3.12 runtime."
     fix_steps:
+      - "Quick unblock: `pip install pyasyncore` (and `pyasynchat` if you also need `asynchat`). They make the removed modules importable again on 3.12 and 3.13. Treat them as a bridge while you port or upgrade."
       - "Port the code to `asyncio` — its protocols and transports are the supported replacement for `asyncore`/`asynchat`."
       - "If a third-party dependency imports `asyncore`, upgrade it to an asyncio-based release; many have shipped one."
       - "If the dependency has no maintained release, replace it; copying removed standard-library modules forward creates an unsupported fork and should not be presented as a durable fix."
