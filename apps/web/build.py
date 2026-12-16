@@ -69,6 +69,8 @@ PAGE_LASTMOD_OVERRIDES = {
     "fix/python-no-module-named-telnetlib/index.html": "2026-12-16",
     "fix/python-no-module-named-pipes/index.html": "2026-12-16",
     "fix/python-no-module-named-aifc/index.html": "2026-12-16",
+    "fix/python-no-module-named-imp/index.html": "2026-12-16",
+    "fix/python-no-module-named-asyncore/index.html": "2026-12-16",
 }
 
 
