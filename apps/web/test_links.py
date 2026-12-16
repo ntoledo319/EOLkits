@@ -236,6 +236,9 @@ def test_tracking_does_not_retain_full_referrer() -> None:
     assert "credentials:'omit'" in track
     for page in DOCS.rglob("*.html"):
         html = page.read_text(encoding="utf-8")
+        # Search Console's verification file must be exactly one plain-text line.
+        if html == f"google-site-verification: {page.name}":
+            continue
         assert "ref: ref.slice" not in html
         assert "localStorage" not in html
         assert '<meta name="referrer" content="origin">' in html
