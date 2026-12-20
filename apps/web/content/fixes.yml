@@ -400,12 +400,12 @@ fixes:
   - slug: python-no-module-named-audioop
     error: "ModuleNotFoundError: No module named 'audioop'"
     context: "Python 3.13"
-    summary: "audioop was removed from the standard library in Python 3.13 under PEP 594. Code that imports it fails immediately on 3.13, including indirectly through libraries such as pydub."
+    summary: "audioop was removed from the standard library in Python 3.13 under PEP 594. Code that imports it fails immediately on 3.13, including indirectly through libraries such as pydub, where the same problem shows up as `No module named 'pyaudioop'`."
     cause: "PEP 594 removed nineteen legacy 'dead batteries' modules in Python 3.13 after deprecating them in 3.11. audioop was one of them. The import error often surfaces from a dependency rather than your own code."
     fix_steps:
+      - "Quick unblock: `pip install audioop-lts`. It restores `import audioop` on Python 3.13+, and it also clears pydub's `No module named 'pyaudioop'` error. It is a compiled extension, so on Lambda build the package or layer for your function's architecture."
       - "Confirm the interpreter: `python3 -VV`. The module still exists on 3.12 and earlier, so this only appears after a 3.13 upgrade."
       - "Find who imports it: `grep -rn 'import audioop' .` and check your dependencies too, since libraries like pydub import it internally."
-      - "For a pure-Python drop-in, the community package `audioop-lts` was published specifically to restore this module on 3.13+."
       - "For new work, prefer a maintained audio library (for example `soundfile`, `librosa`, or `numpy` for raw sample maths) rather than reviving the removed module."
       - "If you are not ready to migrate, pin to Python 3.12 deliberately and record the reason, rather than pinning by accident."
     source_url: "https://docs.python.org/3/whatsnew/3.13.html"
