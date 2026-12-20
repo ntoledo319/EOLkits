@@ -187,6 +187,19 @@ def _build_date():
     return value
 
 
+TOOLKIT_GUMROAD_URL = "https://eolkits.gumroad.com/l/xsdbs"
+
+
+def _non_us_note(css_class="small"):
+    """One line for visitors the US-only Stripe checkout turns away. Gumroad is the
+    merchant of record on its own listing and adds local tax at its checkout."""
+    return (
+        '<p class="' + css_class + '">Outside the US? The toolkit is also sold on '
+        '<a href="' + TOOLKIT_GUMROAD_URL + '" rel="noopener">Gumroad ($79)</a>. '
+        "Gumroad is the seller there and adds any local tax at checkout.</p>"
+    )
+
+
 def _truncate_meta(text, limit=158):
     """Collapse whitespace and trim a meta description to <= limit chars on a word
     boundary, so it isn't cut mid-word in SERPs. The value is plain text (the
@@ -1676,6 +1689,8 @@ def build_track_js():
         "document.addEventListener('click',function(ev){try{"
         "var a=ev.target&&ev.target.closest?ev.target.closest('a[href^=\"https://buy.stripe.com/\"]'):null;"
         "if(a)window.eolkitsTrack('checkout_click',{sku:'toolkit'});"
+        "var g=ev.target&&ev.target.closest?ev.target.closest('a[href^=\"https://eolkits.gumroad.com/\"]'):null;"
+        "if(g)window.eolkitsTrack('checkout_click',{sku:'toolkit-gumroad'});"
         "}catch(e){}},true);"
         "fetch(api+'/api/capabilities',{cache:'no-store',credentials:'omit'})"
         ".then(function(r){if(!r.ok)throw new Error('unavailable');return r.json();})"
@@ -1758,6 +1773,7 @@ def build_toolkit_page(pricing):
           <a class="btn-ghost" href="/scan/">Try free browser scan</a>
         </div>
         <p class="market-note">One-time Stripe payment (${tk["price"]} USD) · Unlisted HTTPS ZIP link emailed immediately after checkout · <strong>US buyers only</strong> · 30-day full refund policy via <a href="mailto:hello@toledotechnologies.com">hello@toledotechnologies.com</a>.</p>
+        {_non_us_note("market-note")}
       </div>
       <div class="terminal-card" aria-label="Sample offline CLI execution">
         <div class="terminal-bar">
@@ -3331,7 +3347,9 @@ def build_error_pages(fixes, deprecations, _full_pricing):
             + rel_html
             + '<div class="convert-callout"><h2>Scan &amp; codemod every occurrence locally ($79)</h2>'
             + "<p>Fixing one function by hand rarely clears the whole stack. Download the <strong>$79 Offline Migration &amp; Audit Toolkit</strong> to run air-gapped repo/IaC audits, Python 3.12/3.13 &amp; AWS SDK v3 codemods, AL2023 native wheel Dockerfiles, and starter canary templates with zero source upload (US buyers only · 30-day full refund policy).</p>"
-            + '<p><a class="btn-primary" href="https://buy.stripe.com/9B66oH5s2cFy2l51oE87K0C">Buy $79 Offline Toolkit (Instant Download) &rarr;</a> &nbsp;<a class="btn-outline" href="/toolkit/">Full specs &amp; sample</a></p></div>\n'
+            + '<p><a class="btn-primary" href="https://buy.stripe.com/9B66oH5s2cFy2l51oE87K0C">Buy $79 Offline Toolkit (Instant Download) &rarr;</a> &nbsp;<a class="btn-outline" href="/toolkit/">Full specs &amp; sample</a></p>'
+            + _non_us_note()
+            + "</div>\n"
             + "<h2>Check configured patterns in your project</h2>\n"
             + '<p>The free <a href="/scan/">EOLkits scanner</a> processes files in your browser and flags selected related patterns in supported IaC and dependency files. File names and contents are not uploaded; bounded aggregate file and finding counts may be sent. It is not a complete source or AWS-account scan.</p>\n'
             + '<p>Prefer a 10-second check? Paste your config into the <a href="/eol-checker/">free AWS EOL checker</a>. Pasted input is not uploaded; bounded first-party usage events may be sent.</p>\n'
