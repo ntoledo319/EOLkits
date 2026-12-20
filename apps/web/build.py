@@ -64,14 +64,14 @@ CONTENT_SECURITY_POLICY = (
 # rewrite every sitemap lastmod (or every article's first-publication date).
 PAGE_LASTMOD_OVERRIDES = {
     "legal/dpa.html": "2026-09-04",
-    "fix/python-no-module-named-crypt/index.html": "2026-12-16",
-    "fix/python-no-module-named-cgi/index.html": "2026-12-16",
-    "fix/python-no-module-named-telnetlib/index.html": "2026-12-16",
-    "fix/python-no-module-named-pipes/index.html": "2026-12-16",
-    "fix/python-no-module-named-aifc/index.html": "2026-12-16",
+    "fix/python-no-module-named-crypt/index.html": "2026-12-20",
+    "fix/python-no-module-named-cgi/index.html": "2026-12-20",
+    "fix/python-no-module-named-telnetlib/index.html": "2026-12-20",
+    "fix/python-no-module-named-pipes/index.html": "2026-12-20",
+    "fix/python-no-module-named-aifc/index.html": "2026-12-20",
     "fix/python-no-module-named-audioop/index.html": "2026-12-20",
-    "fix/python-no-module-named-imp/index.html": "2026-12-16",
-    "fix/python-no-module-named-asyncore/index.html": "2026-12-16",
+    "fix/python-no-module-named-imp/index.html": "2026-12-20",
+    "fix/python-no-module-named-asyncore/index.html": "2026-12-20",
 }
 
 
