@@ -69,6 +69,7 @@ PAGE_LASTMOD_OVERRIDES = {
     "fix/python-no-module-named-telnetlib/index.html": "2026-12-16",
     "fix/python-no-module-named-pipes/index.html": "2026-12-16",
     "fix/python-no-module-named-aifc/index.html": "2026-12-16",
+    "fix/python-no-module-named-audioop/index.html": "2026-12-20",
     "fix/python-no-module-named-imp/index.html": "2026-12-16",
     "fix/python-no-module-named-asyncore/index.html": "2026-12-16",
 }
@@ -194,6 +195,56 @@ def _truncate_meta(text, limit=158):
     if len(text) <= limit:
         return text
     return text[:limit].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
+
+
+def _migrate_seo(dep):
+    """Search title and description for a /migrate/ page, in the words people
+    search with ("end of support", "EOL", "deprecated"). Every date comes from the
+    reviewed rule data, and projected dates are labelled as projected."""
+    name = str(dep["name"])
+    checks = len(dep.get("breaking_changes", []))
+    tail = f"{checks} migration checks and a free scanner."
+    if not name.startswith("Lambda "):
+        subject = name.removesuffix(" EOL")
+        return (
+            f"{subject} end of life (EOL): date & AL2023 migration path",
+            _truncate_meta(
+                f"{subject} reached end of life (EOL) on {dep['date']}. "
+                f"What changes on AL2023 and how to find where you still use it. {tail[0].upper() + tail[1:]}"
+            ),
+        )
+    subject = "AWS " + name.removesuffix(" create/update restrictions").removesuffix(" projected")
+    deprecated, create, update = dep.get("deprecation_date"), dep["date"], dep.get("block_update_date")
+    if dep.get("dates_projected"):
+        return (
+            f"{subject} end of support (EOL): projected dates",
+            _truncate_meta(
+                f"{subject}: AWS projects end of support (deprecation) on {deprecated}, "
+                f"new functions blocked from {create} and updates from {update}. "
+                f"AWS can change these dates. {tail}"
+            ),
+        )
+    return (
+        f"{subject} end of support (EOL) dates & migration",
+        _truncate_meta(
+            f"{subject} reached end of support (deprecated) on {deprecated}. "
+            f"AWS blocks new functions from {create} and updates from {update}. {tail}"
+        ),
+    )
+
+
+def _fix_seo(error, context, summary, steps):
+    """Search title and description for a /fix/ page. The exact error string leads
+    the title; a tested "Quick unblock" step leads the description when there is one."""
+    title = f"{error} – {context} fix"
+    if len(title) > 66:
+        title = f"{error} – fix"
+    first = steps[0] if steps else ""
+    if first.startswith("Quick unblock"):
+        text = first.split(". ")[0].rstrip(".") + ". " + summary
+    else:
+        text = summary + " " + first
+    return title, _truncate_meta(text.replace("`", ""))
 
 
 def _og_image_meta():
@@ -883,13 +934,9 @@ def build_migration_pages(deprecations, full_pricing):
     for dep in all_deps:
         urgency = compute_urgency(dep, pricing_view)
         related = find_related(dep, all_deps)
-        meta_description = _truncate_meta(
-            f"{dep['name']}: tracked milestone {urgency['deadline_date']} "
-            f"({urgency['label']}). {dep.get('service', '')}. "
-            f"{len(dep.get('breaking_changes', []))} migration checks to verify, "
-            f"plus a free bounded CLI ({dep.get('kit') or 'EOLkits'})."
-        )
+        seo_title, meta_description = _migrate_seo(dep)
         html = template.render(
+            seo_title=seo_title,
             deprecation=dep,
             pricing=pricing_view,
             urgency=urgency,
@@ -3234,7 +3281,8 @@ def build_error_pages(fixes, deprecations, _full_pricing):
         if source:
             howto["citation"] = source
 
-        desc = _h.escape((summary + " " + (steps[0] if steps else ""))[:155])
+        seo_title, seo_desc = _fix_seo(error, context, summary, steps)
+        desc = _h.escape(seo_desc)
         steps_html = "".join("<li>" + _h.escape(s) + "</li>" for s in steps)
         rel_html = ""
         if rel and rel_dep:
@@ -3253,10 +3301,8 @@ def build_error_pages(fixes, deprecations, _full_pricing):
             '<!DOCTYPE html>\n<html lang="en">\n<head>\n'
             '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             "<title>"
-            + _h.escape(error)
-            + " — cause &amp; fix ("
-            + _h.escape(context)
-            + ") | EOLkits</title>\n"
+            + _h.escape(seo_title)
+            + "</title>\n"
             '<meta name="description" content="' + desc + '">\n'
             '<link rel="canonical" href="' + SITE_URL + "/fix/" + slug + '/">\n'
             '<link rel="stylesheet" href="/style.css">\n'
